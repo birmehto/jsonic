@@ -79,7 +79,10 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                   Icon(Icons.error_outline, color: cs.error, size: 18),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(state.error!, style: TextStyle(color: cs.error, fontSize: 13)),
+                    child: Text(
+                      state.error!,
+                      style: TextStyle(color: cs.error, fontSize: 13),
+                    ),
                   ),
                 ],
               ),
@@ -92,8 +95,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                     onToggle: notifier.toggleExpand,
                   )
                 : isWide
-                    ? _buildSideBySideInput()
-                    : _buildStackedInput(),
+                ? _buildSideBySideInput()
+                : _buildStackedInput(),
           ),
           if (hasDiff) _buildStatusBar(state, isWide),
         ],
@@ -107,9 +110,21 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: _buildInputSection(label: 'Left JSON', controller: _leftController, side: 'left')),
+          Expanded(
+            child: _buildInputSection(
+              label: 'Left JSON',
+              controller: _leftController,
+              side: 'left',
+            ),
+          ),
           const SizedBox(width: 16),
-          Expanded(child: _buildInputSection(label: 'Right JSON', controller: _rightController, side: 'right')),
+          Expanded(
+            child: _buildInputSection(
+              label: 'Right JSON',
+              controller: _rightController,
+              side: 'right',
+            ),
+          ),
         ],
       ),
     );
@@ -121,15 +136,27 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _buildInputSection(label: 'Left JSON', controller: _leftController, side: 'left'),
+          _buildInputSection(
+            label: 'Left JSON',
+            controller: _leftController,
+            side: 'left',
+          ),
           const SizedBox(height: 16),
-          _buildInputSection(label: 'Right JSON', controller: _rightController, side: 'right'),
+          _buildInputSection(
+            label: 'Right JSON',
+            controller: _rightController,
+            side: 'right',
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildInputSection({required String label, required TextEditingController controller, required String side}) {
+  Widget _buildInputSection({
+    required String label,
+    required TextEditingController controller,
+    required String side,
+  }) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -138,7 +165,14 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
           children: [
             Row(
               children: [
-                Text(label, style: TextStyle(fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurface, fontSize: 14)),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontSize: 14,
+                  ),
+                ),
                 const Spacer(),
                 TextButton.icon(
                   onPressed: () => _paste(side),
@@ -222,30 +256,70 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
       child: isWide
           ? Row(
               children: [
-                StatChip('${state.changeCount} changes', icon: Icons.compare_arrows_outlined, color: cs.onSurfaceVariant),
+                StatChip(
+                  '${state.changeCount} changes',
+                  icon: Icons.compare_arrows_outlined,
+                  color: cs.onSurfaceVariant,
+                ),
                 const SizedBox(width: 16),
-                const StatChip('Same', icon: Icons.check_circle_outlined, color: Color(0xFF6AAB6A)),
+                const StatChip(
+                  'Same',
+                  icon: Icons.check_circle_outlined,
+                  color: Color(0xFF6AAB6A),
+                ),
                 const SizedBox(width: 8),
-                const StatChip('Added', icon: Icons.add_circle_outlined, color: Color(0xFF6AAB6A)),
+                const StatChip(
+                  'Added',
+                  icon: Icons.add_circle_outlined,
+                  color: Color(0xFF6AAB6A),
+                ),
                 const SizedBox(width: 8),
-                const StatChip('Removed', icon: Icons.remove_circle_outlined, color: Color(0xFFC97070)),
+                const StatChip(
+                  'Removed',
+                  icon: Icons.remove_circle_outlined,
+                  color: Color(0xFFC97070),
+                ),
                 const SizedBox(width: 8),
-                const StatChip('Modified', icon: Icons.edit_outlined, color: Color(0xFFD4A55A)),
+                const StatChip(
+                  'Modified',
+                  icon: Icons.edit_outlined,
+                  color: Color(0xFFD4A55A),
+                ),
               ],
             )
           : SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  StatChip('${state.changeCount} changes', icon: Icons.compare_arrows_outlined, color: cs.onSurfaceVariant),
+                  StatChip(
+                    '${state.changeCount} changes',
+                    icon: Icons.compare_arrows_outlined,
+                    color: cs.onSurfaceVariant,
+                  ),
                   const SizedBox(width: 8),
-                  const StatChip('Same', icon: Icons.check_circle_outlined, color: Color(0xFF6AAB6A)),
+                  const StatChip(
+                    'Same',
+                    icon: Icons.check_circle_outlined,
+                    color: Color(0xFF6AAB6A),
+                  ),
                   const SizedBox(width: 8),
-                  const StatChip('Added', icon: Icons.add_circle_outlined, color: Color(0xFF6AAB6A)),
+                  const StatChip(
+                    'Added',
+                    icon: Icons.add_circle_outlined,
+                    color: Color(0xFF6AAB6A),
+                  ),
                   const SizedBox(width: 8),
-                  const StatChip('Removed', icon: Icons.remove_circle_outlined, color: Color(0xFFC97070)),
+                  const StatChip(
+                    'Removed',
+                    icon: Icons.remove_circle_outlined,
+                    color: Color(0xFFC97070),
+                  ),
                   const SizedBox(width: 8),
-                  const StatChip('Modified', icon: Icons.edit_outlined, color: Color(0xFFD4A55A)),
+                  const StatChip(
+                    'Modified',
+                    icon: Icons.edit_outlined,
+                    color: Color(0xFFD4A55A),
+                  ),
                 ],
               ),
             ),

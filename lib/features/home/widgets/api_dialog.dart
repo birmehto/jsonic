@@ -7,7 +7,8 @@ class ApiDialog extends StatefulWidget {
     String method,
     Map<String, String> headers,
     String? body,
-  ) onFetch;
+  )
+  onFetch;
 
   @override
   State<ApiDialog> createState() => _ApiDialogState();
@@ -32,8 +33,7 @@ class _ApiDialogState extends State<ApiDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final hasBody =
-        _method == 'POST' || _method == 'PUT' || _method == 'PATCH';
+    final hasBody = _method == 'POST' || _method == 'PUT' || _method == 'PATCH';
     return AlertDialog(
       title: const Text('From API'),
       content: SingleChildScrollView(
@@ -48,12 +48,15 @@ class _ApiDialogState extends State<ApiDialog> {
                   DropdownButton<String>(
                     value: _method,
                     items: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
-                        .map((m) => DropdownMenuItem(
-                              value: m,
-                              child: Text(m,
-                                  style: const TextStyle(
-                                      fontFamily: 'monospace')),
-                            ))
+                        .map(
+                          (m) => DropdownMenuItem(
+                            value: m,
+                            child: Text(
+                              m,
+                              style: const TextStyle(fontFamily: 'monospace'),
+                            ),
+                          ),
+                        )
                         .toList(),
                     onChanged: (v) => setState(() => _method = v ?? 'GET'),
                   ),
@@ -70,36 +73,46 @@ class _ApiDialogState extends State<ApiDialog> {
                 ],
               ),
               const SizedBox(height: 8),
-              Text('Headers',
-                  style: TextStyle(
-                      fontSize: 12,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .onSurfaceVariant)),
+              Text(
+                'Headers',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
               const SizedBox(height: 4),
-              ..._headers.map((h) => Padding(
-                    padding: const EdgeInsets.only(bottom: 2),
-                    child: Row(
-                      children: [
-                        Text(h.key,
-                            style: const TextStyle(
-                                fontFamily: 'monospace', fontSize: 12)),
-                        const Text(' : '),
-                        Expanded(
-                          child: Text(h.value,
-                              style: const TextStyle(
-                                  fontFamily: 'monospace', fontSize: 12)),
+              ..._headers.map(
+                (h) => Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Row(
+                    children: [
+                      Text(
+                        h.key,
+                        style: const TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 12,
                         ),
-                        IconButton(
-                          icon: const Icon(Icons.close, size: 14),
-                          onPressed: () =>
-                              setState(() => _headers.remove(h)),
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(),
+                      ),
+                      const Text(' : '),
+                      Expanded(
+                        child: Text(
+                          h.value,
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 12,
+                          ),
                         ),
-                      ],
-                    ),
-                  )),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close, size: 14),
+                        onPressed: () => setState(() => _headers.remove(h)),
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
               Row(
                 children: [
                   SizedBox(

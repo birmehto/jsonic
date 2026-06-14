@@ -7,11 +7,7 @@ import 'routes/app_router.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    const ProviderScope(
-      child: JsonicApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: JsonicApp()));
 }
 
 class JsonicApp extends ConsumerWidget {

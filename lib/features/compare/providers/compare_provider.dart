@@ -93,6 +93,7 @@ class CompareNotifier extends StateNotifier<CompareState> {
           count(c);
         }
       }
+
       count(diff);
 
       state = state.copyWith(
@@ -126,6 +127,7 @@ class CompareNotifier extends StateNotifier<CompareState> {
         }
       }
     }
+
     walk(state.diffRoot!);
     state = state.copyWith(expandedPaths: all);
   }
@@ -139,7 +141,6 @@ class CompareNotifier extends StateNotifier<CompareState> {
   }
 }
 
-final compareProvider =
-    StateNotifierProvider<CompareNotifier, CompareState>(
+final compareProvider = StateNotifierProvider<CompareNotifier, CompareState>(
   (ref) => CompareNotifier(),
 );

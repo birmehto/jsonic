@@ -61,9 +61,7 @@ class HistoryTile extends ConsumerWidget {
                       : cs.onSurfaceVariant,
                 ),
                 onPressed: () {
-                  ref
-                      .read(historyProvider.notifier)
-                      .toggleFavorite(entry.id);
+                  ref.read(historyProvider.notifier).toggleFavorite(entry.id);
                 },
               ),
             ],

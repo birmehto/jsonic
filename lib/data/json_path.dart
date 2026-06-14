@@ -61,11 +61,7 @@ class JsonPathQuery {
           }
         } else if (current is List) {
           for (var i = 0; i < current.length; i++) {
-            final (v, p) = _evaluate(
-              remaining,
-              current[i],
-              '$currentPath[$i]',
-            );
+            final (v, p) = _evaluate(remaining, current[i], '$currentPath[$i]');
             allValues.addAll(v);
             allPaths.addAll(p);
           }
@@ -114,7 +110,8 @@ class JsonPathQuery {
         return _evaluateFilter(content, current, currentPath, remaining);
       }
 
-      final isQuoted = (content.startsWith("'") && content.endsWith("'")) ||
+      final isQuoted =
+          (content.startsWith("'") && content.endsWith("'")) ||
           (content.startsWith('"') && content.endsWith('"'));
       if (isQuoted) {
         final key = content.substring(1, content.length - 1);

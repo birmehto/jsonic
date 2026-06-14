@@ -5,11 +5,7 @@ import '../../../data/json_schema.dart';
 import '../../../data/theme_presets.dart';
 
 class TabInfo {
-  const TabInfo({
-    required this.id,
-    required this.title,
-    required this.rawJson,
-  });
+  const TabInfo({required this.id, required this.title, required this.rawJson});
   final String id;
   final String title;
   final String rawJson;
@@ -167,6 +163,7 @@ class JsonViewState {
         walk(n.children);
       }
     }
+
     walk(roots);
     return count;
   }

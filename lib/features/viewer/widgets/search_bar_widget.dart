@@ -47,11 +47,14 @@ class _JsonSearchBarState extends State<JsonSearchBar> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding:
-                EdgeInsets.fromLTRB(12, 6, 12, widget.showReplace ? 0 : 6),
+            padding: EdgeInsets.fromLTRB(12, 6, 12, widget.showReplace ? 0 : 6),
             child: Row(
               children: [
-                Icon(Icons.search_outlined, size: 18, color: cs.onSurfaceVariant),
+                Icon(
+                  Icons.search_outlined,
+                  size: 18,
+                  color: cs.onSurfaceVariant,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
@@ -89,8 +92,7 @@ class _JsonSearchBarState extends State<JsonSearchBar> {
                   const SizedBox(width: 4),
                   IconButton(
                     icon: const Icon(Icons.keyboard_arrow_up, size: 20),
-                    onPressed:
-                        widget.matchCount > 0 ? widget.onPrevious : null,
+                    onPressed: widget.matchCount > 0 ? widget.onPrevious : null,
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(
                       minWidth: 32,
@@ -99,8 +101,7 @@ class _JsonSearchBarState extends State<JsonSearchBar> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.keyboard_arrow_down, size: 20),
-                    onPressed:
-                        widget.matchCount > 0 ? widget.onNext : null,
+                    onPressed: widget.matchCount > 0 ? widget.onNext : null,
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(
                       minWidth: 32,

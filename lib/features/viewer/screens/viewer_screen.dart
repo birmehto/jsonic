@@ -39,7 +39,8 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
 
   void _handleKeyEvent(KeyEvent event) {
     if (event is! KeyDownEvent) return;
-    final ctrl = HardwareKeyboard.instance.isControlPressed ||
+    final ctrl =
+        HardwareKeyboard.instance.isControlPressed ||
         HardwareKeyboard.instance.isMetaPressed;
 
     if (ctrl && event.logicalKey == LogicalKeyboardKey.keyF) {
@@ -109,13 +110,15 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
       onKeyEvent: _handleKeyEvent,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(
-            state.sourceTitle ?? AppStrings.appName,
-          ),
+          title: Text(state.sourceTitle ?? AppStrings.appName),
           actions: [
             if (!state.showRaw && !state.showTableView)
               IconButton(
-                icon: Icon(state.editMode ? Icons.edit_off_outlined : Icons.edit_outlined),
+                icon: Icon(
+                  state.editMode
+                      ? Icons.edit_off_outlined
+                      : Icons.edit_outlined,
+                ),
                 tooltip: AppStrings.editMode,
                 onPressed: notifier.toggleEditMode,
               ),
@@ -126,13 +129,23 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
                 onPressed: () => setState(() => _showSearch = !_showSearch),
               ),
               IconButton(
-                icon: Icon(state.showTableView ? Icons.account_tree_outlined : Icons.table_chart_outlined),
-                tooltip: state.showTableView ? AppStrings.tree : AppStrings.table,
+                icon: Icon(
+                  state.showTableView
+                      ? Icons.account_tree_outlined
+                      : Icons.table_chart_outlined,
+                ),
+                tooltip: state.showTableView
+                    ? AppStrings.tree
+                    : AppStrings.table,
                 onPressed: notifier.toggleTableView,
               ),
             ],
             IconButton(
-              icon: Icon(state.showRaw ? Icons.account_tree_outlined : Icons.code_outlined),
+              icon: Icon(
+                state.showRaw
+                    ? Icons.account_tree_outlined
+                    : Icons.code_outlined,
+              ),
               tooltip: state.showRaw ? AppStrings.format : AppStrings.rawJson,
               onPressed: notifier.toggleRawView,
             ),
@@ -140,14 +153,32 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
               icon: const Icon(Icons.more_horiz_outlined),
               onSelected: (value) => _onMenuAction(value, notifier, context),
               itemBuilder: (context) => [
-                const PopupMenuItem(value: 'expand', child: Text(AppStrings.expandAll)),
-                const PopupMenuItem(value: 'collapse', child: Text(AppStrings.collapseAll)),
+                const PopupMenuItem(
+                  value: 'expand',
+                  child: Text(AppStrings.expandAll),
+                ),
+                const PopupMenuItem(
+                  value: 'collapse',
+                  child: Text(AppStrings.collapseAll),
+                ),
                 const PopupMenuDivider(),
-                const PopupMenuItem(value: 'copy', child: Text(AppStrings.copyJson)),
-                const PopupMenuItem(value: 'copy_min', child: Text('Copy Minified')),
-                const PopupMenuItem(value: 'share', child: Text(AppStrings.share)),
+                const PopupMenuItem(
+                  value: 'copy',
+                  child: Text(AppStrings.copyJson),
+                ),
+                const PopupMenuItem(
+                  value: 'copy_min',
+                  child: Text('Copy Minified'),
+                ),
+                const PopupMenuItem(
+                  value: 'share',
+                  child: Text(AppStrings.share),
+                ),
                 const PopupMenuDivider(),
-                const PopupMenuItem(value: 'bookmark', child: Text('Save to History')),
+                const PopupMenuItem(
+                  value: 'bookmark',
+                  child: Text('Save to History'),
+                ),
                 const PopupMenuItem(value: 'stats', child: Text('Statistics')),
                 if (state.showRaw)
                   PopupMenuItem(
@@ -161,8 +192,14 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
                     ),
                   ),
                 const PopupMenuDivider(),
-                const PopupMenuItem(value: 'shortcuts', child: Text('Keyboard Shortcuts')),
-                const PopupMenuItem(value: 'tools', child: Text(AppStrings.tools)),
+                const PopupMenuItem(
+                  value: 'shortcuts',
+                  child: Text('Keyboard Shortcuts'),
+                ),
+                const PopupMenuItem(
+                  value: 'tools',
+                  child: Text(AppStrings.tools),
+                ),
               ],
             ),
           ],
@@ -197,27 +234,31 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
                         wordWrap: state.showWordWrap,
                       )
                     : state.showTableView
-                        ? TableView(
-                            key: const ValueKey('table'),
-                            data: state.decodedJson,
-                            fontSize: state.fontSize,
-                          )
-                        : state.roots.isEmpty
-                            ? const Center(key: ValueKey('empty'), child: Text('No data'))
-                            : JsonTreeWidget(
-                                key: const ValueKey('tree'),
-                                nodes: state.roots,
-                                expandedPaths: state.expandedPaths,
-                                searchQuery: state.searchQuery,
-                                matchedPaths: state.matchedPaths,
-                                currentMatchIndex: state.currentMatchIndex,
-                                onToggle: notifier.toggleExpand,
-                                editMode: state.editMode,
-                                onEdit: (path, value) => notifier.editNodeValue(path, value),
-                                onDelete: (path) => notifier.deleteNode(path),
-                                syntaxTheme: state.syntaxTheme,
-                                fontSize: state.fontSize,
-                              ),
+                    ? TableView(
+                        key: const ValueKey('table'),
+                        data: state.decodedJson,
+                        fontSize: state.fontSize,
+                      )
+                    : state.roots.isEmpty
+                    ? const Center(
+                        key: ValueKey('empty'),
+                        child: Text('No data'),
+                      )
+                    : JsonTreeWidget(
+                        key: const ValueKey('tree'),
+                        nodes: state.roots,
+                        expandedPaths: state.expandedPaths,
+                        searchQuery: state.searchQuery,
+                        matchedPaths: state.matchedPaths,
+                        currentMatchIndex: state.currentMatchIndex,
+                        onToggle: notifier.toggleExpand,
+                        editMode: state.editMode,
+                        onEdit: (path, value) =>
+                            notifier.editNodeValue(path, value),
+                        onDelete: (path) => notifier.deleteNode(path),
+                        syntaxTheme: state.syntaxTheme,
+                        fontSize: state.fontSize,
+                      ),
               ),
             ),
             _StatusBar(
@@ -235,7 +276,11 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
     );
   }
 
-  void _onMenuAction(String value, JsonViewNotifier notifier, BuildContext context) {
+  void _onMenuAction(
+    String value,
+    JsonViewNotifier notifier,
+    BuildContext context,
+  ) {
     switch (value) {
       case 'expand':
         notifier.expandAll();
@@ -294,7 +339,10 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
           ],
         ),
         actions: [
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Close'),
+          ),
         ],
       ),
     );
@@ -310,7 +358,10 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
             width: 110,
             child: Text(label, style: const TextStyle(fontSize: 13)),
           ),
-          Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          Text(
+            value,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );
@@ -339,12 +390,17 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             FilledButton(
               onPressed: () {
                 final title = controller.text.trim();
                 if (title.isNotEmpty) {
-                  ref.read(historyProvider.notifier).add(state.rawJson, title: title);
+                  ref
+                      .read(historyProvider.notifier)
+                      .add(state.rawJson, title: title);
                 }
                 Navigator.pop(ctx);
               },
@@ -362,7 +418,9 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
       height: 40,
       decoration: BoxDecoration(
         color: cs.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: cs.outlineVariant, width: 0.5)),
+        border: Border(
+          bottom: BorderSide(color: cs.outlineVariant, width: 0.5),
+        ),
       ),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
@@ -370,7 +428,11 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
         itemBuilder: (context, index) {
           if (index == state.tabs.length) {
             return IconButton(
-              icon: Icon(Icons.add_outlined, size: 18, color: cs.onSurfaceVariant),
+              icon: Icon(
+                Icons.add_outlined,
+                size: 18,
+                color: cs.onSurfaceVariant,
+              ),
               tooltip: 'New tab',
               onPressed: () {},
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -399,13 +461,19 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
                     style: TextStyle(
                       fontSize: 13,
                       color: isActive ? cs.onSurface : cs.onSurfaceVariant,
-                      fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+                      fontWeight: isActive
+                          ? FontWeight.w600
+                          : FontWeight.normal,
                     ),
                   ),
                   const SizedBox(width: 6),
                   GestureDetector(
                     onTap: () => notifier.closeTab(index),
-                    child: Icon(Icons.close_outlined, size: 14, color: cs.onSurfaceVariant),
+                    child: Icon(
+                      Icons.close_outlined,
+                      size: 14,
+                      color: cs.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ),
@@ -431,7 +499,10 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
           ],
         ),
         actions: [
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Close'),
+          ),
         ],
       ),
     );
@@ -449,7 +520,14 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(4),
             ),
-            child: Text(key, style: const TextStyle(fontFamily: 'monospace', fontSize: 12, fontWeight: FontWeight.w600)),
+            child: Text(
+              key,
+              style: const TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
           const SizedBox(width: 12),
           Text(desc, style: const TextStyle(fontSize: 13)),
@@ -483,8 +561,13 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 12, 8, 0),
                       child: Row(
                         children: [
-                          const Text(AppStrings.tools,
-                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                          const Text(
+                            AppStrings.tools,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                           const Spacer(),
                           IconButton(
                             icon: const Icon(Icons.close_outlined),
@@ -549,17 +632,28 @@ class _StatusBar extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            isWide ? '$totalNodes nodes  ·  ${bytesStr(byteSize)}' : '$totalNodes nodes',
-            style: TextStyle(fontSize: isWide ? 12 : 11, color: cs.onSurfaceVariant),
+            isWide
+                ? '$totalNodes nodes  ·  ${bytesStr(byteSize)}'
+                : '$totalNodes nodes',
+            style: TextStyle(
+              fontSize: isWide ? 12 : 11,
+              color: cs.onSurfaceVariant,
+            ),
           ),
           if (!isWide) ...[
             const SizedBox(width: 12),
-            Text(bytesStr(byteSize), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+            Text(
+              bytesStr(byteSize),
+              style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
+            ),
           ],
           if (editMode)
             Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: Text('Editing', style: TextStyle(fontSize: 11, color: cs.primary)),
+              child: Text(
+                'Editing',
+                style: TextStyle(fontSize: 11, color: cs.primary),
+              ),
             ),
           if (matchedPaths.isNotEmpty)
             Padding(

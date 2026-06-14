@@ -44,7 +44,10 @@ void main() {
     });
 
     test('wildcard on array', () {
-      final result = JsonPathQuery.evaluate(r'$.store.books[*].title', testData);
+      final result = JsonPathQuery.evaluate(
+        r'$.store.books[*].title',
+        testData,
+      );
       expect(result.isSuccess, true);
       expect(result.values, ['Dune', '1984']);
     });
@@ -64,7 +67,11 @@ void main() {
     });
 
     test('deep scan at root', () {
-      final data = {'a': {'b': {'c': 1}}};
+      final data = {
+        'a': {
+          'b': {'c': 1},
+        },
+      };
       final result = JsonPathQuery.evaluate(r'$..c', data);
       expect(result.isSuccess, true);
       expect(result.values.first, 1);
@@ -107,10 +114,7 @@ void main() {
           {'type': 'pen', 'qty': 3},
         ],
       };
-      final result = JsonPathQuery.evaluate(
-        r"$.items[?@.type=='book']",
-        data,
-      );
+      final result = JsonPathQuery.evaluate(r"$.items[?@.type=='book']", data);
       expect(result.isSuccess, true);
       expect(result.values.length, 1);
       final item = result.values.first as Map;
@@ -125,10 +129,7 @@ void main() {
           {'name': 'C', 'price': 30},
         ],
       };
-      final result = JsonPathQuery.evaluate(
-        r'$.items[?@.price>15]',
-        data,
-      );
+      final result = JsonPathQuery.evaluate(r'$.items[?@.price>15]', data);
       expect(result.isSuccess, true);
       expect(result.values.length, 2);
     });
@@ -140,10 +141,7 @@ void main() {
           {'name': 'B'},
         ],
       };
-      final result = JsonPathQuery.evaluate(
-        r'$.items[?@.price]',
-        data,
-      );
+      final result = JsonPathQuery.evaluate(r'$.items[?@.price]', data);
       expect(result.isSuccess, true);
       expect(result.values.length, 1);
     });
@@ -166,7 +164,9 @@ void main() {
     });
 
     test('returns empty for expression not starting with dollar', () {
-      final result = findJsonPathNodes('.a', [{'a': 1}]);
+      final result = findJsonPathNodes('.a', [
+        {'a': 1},
+      ]);
       expect(result, isEmpty);
     });
   });

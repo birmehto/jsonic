@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 
 class StatChip extends StatelessWidget {
-  const StatChip(
-    this.label, {
-    super.key,
-    this.icon,
-    this.color,
-  });
+  const StatChip(this.label, {super.key, this.icon, this.color});
   final String label;
   final IconData? icon;
   final Color? color;

@@ -37,7 +37,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     }
     if (_searchController.text.isNotEmpty) {
       final q = _searchController.text.toLowerCase();
-      entries = entries.where((e) => e.title.toLowerCase().contains(q)).toList();
+      entries = entries
+          .where((e) => e.title.toLowerCase().contains(q))
+          .toList();
     }
 
     return Scaffold(
@@ -45,7 +47,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         title: const Text(AppStrings.history),
         actions: [
           IconButton(
-            icon: Icon(_showSearch ? Icons.search_off_outlined : Icons.search_outlined),
+            icon: Icon(
+              _showSearch ? Icons.search_off_outlined : Icons.search_outlined,
+            ),
             tooltip: 'Search',
             onPressed: () => setState(() {
               _showSearch = !_showSearch;
@@ -70,7 +74,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   builder: (ctx) => AlertDialog(
                     title: const Text('Clear all history?'),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: const Text('Cancel'),
+                      ),
                       FilledButton(
                         onPressed: () {
                           ref.read(historyProvider.notifier).clearAll();
@@ -116,8 +123,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                       _favoritesOnly
                           ? 'No favorites yet'
                           : _searchController.text.isNotEmpty
-                              ? 'No matches'
-                              : AppStrings.noHistory,
+                          ? 'No matches'
+                          : AppStrings.noHistory,
                       style: TextStyle(color: cs.onSurfaceVariant),
                     ),
                   )
@@ -139,7 +146,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                           color: cs.error,
                           child: Icon(Icons.delete_outline, color: cs.onError),
                         ),
-                        onDismissed: (_) => ref.read(historyProvider.notifier).remove(entry.id),
+                        onDismissed: (_) =>
+                            ref.read(historyProvider.notifier).remove(entry.id),
                         child: HistoryTile(entry: entry),
                       );
                     },

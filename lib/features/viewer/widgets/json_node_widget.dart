@@ -75,14 +75,14 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
       color: widget.isActiveSearchMatch
           ? cs.tertiary.withValues(alpha: 0.15)
           : widget.isSearchMatch
-              ? cs.primary.withValues(alpha: 0.08)
-              : Colors.transparent,
+          ? cs.primary.withValues(alpha: 0.08)
+          : Colors.transparent,
       child: InkWell(
         onTap: widget.node.isExpandable
             ? () => widget.onToggle(widget.node.path)
             : widget.editMode
-                ? _startEditing
-                : null,
+            ? _startEditing
+            : null,
         onLongPress: () => _showContextMenu(context),
         hoverColor: cs.onSurface.withValues(alpha: 0.03),
         child: Padding(
@@ -161,8 +161,7 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
                       size: 14,
                       color: cs.error,
                     ),
-                    onPressed: () =>
-                        widget.onDelete?.call(widget.node.path),
+                    onPressed: () => widget.onDelete?.call(widget.node.path),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(
                       minWidth: 24,
@@ -180,8 +179,7 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
 
   Widget _buildEditField(double indent, ColorScheme cs) {
     return Padding(
-      padding:
-          EdgeInsets.only(left: indent + 24, right: 8, top: 4, bottom: 4),
+      padding: EdgeInsets.only(left: indent + 24, right: 8, top: 4, bottom: 4),
       child: Row(
         children: [
           Expanded(
@@ -195,8 +193,10 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
               ),
               decoration: InputDecoration(
                 isDense: true,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 6,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(color: cs.primary),
@@ -274,8 +274,7 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
       final icon = widget.node.type == JsonNodeType.object
           ? Icons.code_outlined
           : Icons.list_outlined;
-      final label =
-          widget.node.type == JsonNodeType.object ? '{ }' : '[ ]';
+      final label = widget.node.type == JsonNodeType.object ? '{ }' : '[ ]';
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -378,8 +377,7 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
               leading: const Icon(Icons.content_copy_outlined, size: 20),
               title: const Text(AppStrings.copyPath),
               onTap: () {
-                Clipboard.setData(
-                    ClipboardData(text: widget.node.path));
+                Clipboard.setData(ClipboardData(text: widget.node.path));
                 Navigator.pop(ctx);
                 showCopySnackbar(context, 'Path copied');
               },
@@ -389,7 +387,8 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
               title: const Text(AppStrings.copyValue),
               onTap: () {
                 Clipboard.setData(
-                    ClipboardData(text: widget.node.formattedValue));
+                  ClipboardData(text: widget.node.formattedValue),
+                );
                 Navigator.pop(ctx);
                 showCopySnackbar(context, 'Value copied');
               },
@@ -400,7 +399,8 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
                 title: const Text('Copy subtree as JSON'),
                 onTap: () {
                   Clipboard.setData(
-                      ClipboardData(text: widget.node.value.toString()));
+                    ClipboardData(text: widget.node.value.toString()),
+                  );
                   Navigator.pop(ctx);
                   showCopySnackbar(context, 'Subtree JSON copied');
                 },
@@ -416,11 +416,7 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
                 },
               ),
               ListTile(
-                leading: Icon(
-                  Icons.delete_outlined,
-                  size: 20,
-                  color: cs.error,
-                ),
+                leading: Icon(Icons.delete_outlined, size: 20, color: cs.error),
                 title: Text(
                   AppStrings.delete,
                   style: TextStyle(color: cs.error),
@@ -431,8 +427,7 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
                 },
               ),
               ListTile(
-                leading:
-                    const Icon(Icons.playlist_add_outlined, size: 20),
+                leading: const Icon(Icons.playlist_add_outlined, size: 20),
                 title: const Text('Add child'),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -475,12 +470,8 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
                 'null',
                 'object',
                 'array',
-              ]
-                  .map((t) =>
-                      DropdownMenuItem(value: t, child: Text(t)))
-                  .toList(),
-              onChanged: (v) =>
-                  setState(() => valueType = v ?? 'string'),
+              ].map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+              onChanged: (v) => setState(() => valueType = v ?? 'string'),
               decoration: const InputDecoration(
                 labelText: 'Type',
                 isDense: true,
@@ -518,12 +509,10 @@ class _JsonNodeWidgetState extends State<JsonNodeWidget> {
                   value = valueController.text;
                   break;
                 case 'number':
-                  value =
-                      num.tryParse(valueController.text) ?? 0;
+                  value = num.tryParse(valueController.text) ?? 0;
                   break;
                 case 'boolean':
-                  value =
-                      valueController.text.toLowerCase() == 'true';
+                  value = valueController.text.toLowerCase() == 'true';
                   break;
                 case 'null':
                   value = null;

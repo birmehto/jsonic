@@ -26,21 +26,21 @@ String _reformatJson((String json, String indent) args) {
 
 class JsonViewNotifier extends StateNotifier<JsonViewState> {
   JsonViewNotifier({JsonSettings? settings})
-    : _dio =
-          (Dio(
-              BaseOptions(
-                connectTimeout: const Duration(seconds: 15),
-                receiveTimeout: const Duration(seconds: 15),
-                headers: {'Accept': 'application/json'},
-              ),
-            )
-            ..interceptors.add(LogInterceptor())),
-      super(JsonViewState(
-        fontSize: (settings ?? const JsonSettings()).fontSize,
-        indentSize: (settings ?? const JsonSettings()).indentSize,
-        syntaxTheme: (settings ?? const JsonSettings()).theme,
-        showWordWrap: (settings ?? const JsonSettings()).wordWrap,
-      ));
+    : _dio = (Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 15),
+          receiveTimeout: const Duration(seconds: 15),
+          headers: {'Accept': 'application/json'},
+        ),
+      )..interceptors.add(LogInterceptor())),
+      super(
+        JsonViewState(
+          fontSize: (settings ?? const JsonSettings()).fontSize,
+          indentSize: (settings ?? const JsonSettings()).indentSize,
+          syntaxTheme: (settings ?? const JsonSettings()).theme,
+          showWordWrap: (settings ?? const JsonSettings()).wordWrap,
+        ),
+      );
   Timer? _autoRefreshTimer;
   final Dio _dio;
 
@@ -227,6 +227,7 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
         }
       }
     }
+
     walk(state.roots);
     state = state.copyWith(expandedPaths: allPaths);
   }
@@ -313,12 +314,10 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
   }
 
   void _setValueAtPath(dynamic node, String path, dynamic value) {
-    final parts =
-        path.replaceFirst('\$', '').split(RegExp(r'\.(?![^\[]*\])'));
+    final parts = path.replaceFirst('\$', '').split(RegExp(r'\.(?![^\[]*\])'));
     var current = node;
     for (var i = 1; i < parts.length - 1; i++) {
-      final part =
-          parts[i].replaceAll(RegExp(r'\[(\d+)\]'), r'[$1]');
+      final part = parts[i].replaceAll(RegExp(r'\[(\d+)\]'), r'[$1]');
       if (part.contains('[') && part.contains(']')) {
         final idx = int.parse(
           part.substring(part.indexOf('[') + 1, part.indexOf(']')),
@@ -341,8 +340,7 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
 
   void _removeAtPath(dynamic node, String path) {
     _setValueAtPath(node, path, '__DELETE__');
-    final parts =
-        path.replaceFirst('\$', '').split(RegExp(r'\.(?![^\[]*\])'));
+    final parts = path.replaceFirst('\$', '').split(RegExp(r'\.(?![^\[]*\])'));
     var current = node;
     for (var i = 1; i < parts.length - 1; i++) {
       final part = parts[i];
@@ -366,10 +364,8 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
     }
   }
 
-  void _addAtPath(
-      dynamic node, String path, String key, dynamic value) {
-    final parts =
-        path.replaceFirst('\$', '').split(RegExp(r'\.(?![^\[]*\])'));
+  void _addAtPath(dynamic node, String path, String key, dynamic value) {
+    final parts = path.replaceFirst('\$', '').split(RegExp(r'\.(?![^\[]*\])'));
     var current = node;
     for (final part in parts) {
       if (part.isEmpty) continue;
@@ -442,9 +438,8 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
     state = state.copyWith(showValidation: !state.showValidation);
   }
 
-  String get formattedJson => state.formattedJson.isNotEmpty
-      ? state.formattedJson
-      : state.rawJson;
+  String get formattedJson =>
+      state.formattedJson.isNotEmpty ? state.formattedJson : state.rawJson;
 
   String get minifiedJson {
     try {
@@ -523,8 +518,7 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
     String? body,
   }) {
     stopAutoRefresh();
-    _autoRefreshTimer =
-        Timer.periodic(Duration(seconds: intervalSeconds), (_) {
+    _autoRefreshTimer = Timer.periodic(Duration(seconds: intervalSeconds), (_) {
       loadFromUrl(url, method: method, headers: headers, body: body);
     });
     state = state.copyWith(autoRefreshInterval: intervalSeconds);
@@ -552,13 +546,13 @@ class JsonViewNotifier extends StateNotifier<JsonViewState> {
         walk(n.children);
       }
     }
+
     walk(nodes);
     return matches;
   }
 }
 
-final jsonViewProvider =
-    StateNotifierProvider<JsonViewNotifier, JsonViewState>(
+final jsonViewProvider = StateNotifierProvider<JsonViewNotifier, JsonViewState>(
   (ref) {
     final settings = ref.read(jsonSettingsProvider);
     return JsonViewNotifier(settings: settings);

@@ -199,11 +199,7 @@ class _DiffNodeWidget extends StatelessWidget {
       return Flexible(
         child: Text(
           _formatValue(val),
-          style: TextStyle(
-            color: color,
-            fontSize: 13,
-            fontFamily: 'monospace',
-          ),
+          style: TextStyle(color: color, fontSize: 13, fontFamily: 'monospace'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -246,10 +242,7 @@ class _DiffNodeWidget extends StatelessWidget {
       child: Text(
         _formatValue(left),
         style: TextStyle(
-          color: Theme.of(context)
-              .colorScheme
-              .onSurface
-              .withValues(alpha: 0.5),
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
           fontSize: 13,
           fontFamily: 'monospace',
         ),

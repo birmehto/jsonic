@@ -88,5 +88,5 @@ class JsonSettingsNotifier extends StateNotifier<JsonSettings> {
 
 final jsonSettingsProvider =
     StateNotifierProvider<JsonSettingsNotifier, JsonSettings>((ref) {
-  return JsonSettingsNotifier();
-});
+      return JsonSettingsNotifier();
+    });

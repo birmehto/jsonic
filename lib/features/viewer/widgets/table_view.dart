@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class TableView extends StatelessWidget {
-  const TableView({
-    super.key,
-    required this.data,
-    required this.fontSize,
-  });
+  const TableView({super.key, required this.data, required this.fontSize});
   final dynamic data;
   final double fontSize;
 
@@ -18,8 +14,11 @@ class TableView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.table_chart_outlined,
-                  size: 48, color: cs.onSurfaceVariant.withValues(alpha: 0.3)),
+              Icon(
+                Icons.table_chart_outlined,
+                size: 48,
+                color: cs.onSurfaceVariant.withValues(alpha: 0.3),
+              ),
               const SizedBox(height: 12),
               Text(
                 'Table view requires a JSON array of objects',
@@ -43,27 +42,39 @@ class TableView extends StatelessWidget {
       child: SingleChildScrollView(
         child: DataTable(
           columns: keys
-              .map((k) => DataColumn(
-                  label: Text(k.toString(),
-                      style: TextStyle(
-                          fontWeight: FontWeight.w600, fontSize: fontSize))))
+              .map(
+                (k) => DataColumn(
+                  label: Text(
+                    k.toString(),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: fontSize,
+                    ),
+                  ),
+                ),
+              )
               .toList(),
           rows: rows.map((row) {
             if (row is! Map) {
-              return DataRow(cells: [
-                DataCell(Text(row.toString(),
-                    style: TextStyle(fontSize: fontSize)))
-              ]);
+              return DataRow(
+                cells: [
+                  DataCell(
+                    Text(row.toString(), style: TextStyle(fontSize: fontSize)),
+                  ),
+                ],
+              );
             }
             return DataRow(
               cells: keys
-                  .map((k) => DataCell(
-                        Text(
-                          row[k]?.toString() ?? '',
-                          style: TextStyle(fontSize: fontSize),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
+                  .map(
+                    (k) => DataCell(
+                      Text(
+                        row[k]?.toString() ?? '',
+                        style: TextStyle(fontSize: fontSize),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  )
                   .toList(),
             );
           }).toList(),

@@ -38,7 +38,7 @@ class JsonRawWidget extends StatelessWidget {
   TextSpan _highlight() {
     final spans = <TextSpan>[];
     final regex = RegExp(
-      r'("(?:[^"\\]|\\.)*")\s*:|' 
+      r'("(?:[^"\\]|\\.)*")\s*:|'
       r'"(?:[^"\\]|\\.)*"|'
       r'\btrue\b|\bfalse\b|'
       r'\bnull\b|'
@@ -49,7 +49,9 @@ class JsonRawWidget extends StatelessWidget {
     int lastEnd = 0;
     for (final match in regex.allMatches(json)) {
       if (match.start > lastEnd) {
-        spans.add(_span(json.substring(lastEnd, match.start), theme.punctuationColor));
+        spans.add(
+          _span(json.substring(lastEnd, match.start), theme.punctuationColor),
+        );
       }
 
       final text = match.group(0)!;

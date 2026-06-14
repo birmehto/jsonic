@@ -34,22 +34,33 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Theme',
-                          style:
-                              TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+                      Text(
+                        'Theme',
+                        style: TextStyle(
+                          color: cs.onSurfaceVariant,
+                          fontSize: 13,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       SegmentedButton<ThemeMode>(
                         segments: const [
                           ButtonSegment(
-                              value: ThemeMode.system, label: Text('System')),
+                            value: ThemeMode.system,
+                            label: Text('System'),
+                          ),
                           ButtonSegment(
-                              value: ThemeMode.light, label: Text('Light')),
+                            value: ThemeMode.light,
+                            label: Text('Light'),
+                          ),
                           ButtonSegment(
-                              value: ThemeMode.dark, label: Text('Dark')),
+                            value: ThemeMode.dark,
+                            label: Text('Dark'),
+                          ),
                         ],
                         selected: {themeMode},
                         onSelectionChanged: (v) =>
-                            ref.read(themeModeProvider.notifier).state = v.first,
+                            ref.read(themeModeProvider.notifier).state =
+                                v.first,
                       ),
                     ],
                   ),
@@ -64,9 +75,13 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Syntax Theme',
-                          style:
-                              TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+                      Text(
+                        'Syntax Theme',
+                        style: TextStyle(
+                          color: cs.onSurfaceVariant,
+                          fontSize: 13,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       _ThemeSelector(
                         current: jsonSettings.theme,
@@ -74,14 +89,21 @@ class SettingsScreen extends ConsumerWidget {
                             ref.read(jsonSettingsProvider.notifier).setTheme(t),
                       ),
                       const SizedBox(height: 16),
-                      Text('Font Size',
-                          style:
-                              TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+                      Text(
+                        'Font Size',
+                        style: TextStyle(
+                          color: cs.onSurfaceVariant,
+                          fontSize: 13,
+                        ),
+                      ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.text_fields_outlined,
-                              size: 18, color: cs.onSurfaceVariant),
+                          Icon(
+                            Icons.text_fields_outlined,
+                            size: 18,
+                            color: cs.onSurfaceVariant,
+                          ),
                           Expanded(
                             child: Slider(
                               value: jsonSettings.fontSize,
@@ -96,16 +118,23 @@ class SettingsScreen extends ConsumerWidget {
                           ),
                           SizedBox(
                             width: 32,
-                            child: Text('${jsonSettings.fontSize.toInt()}',
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w500)),
+                            child: Text(
+                              '${jsonSettings.fontSize.toInt()}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 12),
-                      Text('Indent Size',
-                          style:
-                              TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+                      Text(
+                        'Indent Size',
+                        style: TextStyle(
+                          color: cs.onSurfaceVariant,
+                          fontSize: 13,
+                        ),
+                      ),
                       const SizedBox(height: 4),
                       SegmentedButton<int>(
                         segments: const [
@@ -122,9 +151,13 @@ class SettingsScreen extends ConsumerWidget {
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         title: const Text('Word Wrap'),
-                        subtitle: Text('Wrap long lines in raw JSON view',
-                            style: TextStyle(
-                                fontSize: 12, color: cs.onSurfaceVariant)),
+                        subtitle: Text(
+                          'Wrap long lines in raw JSON view',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
                         value: jsonSettings.wordWrap,
                         onChanged: (v) => ref
                             .read(jsonSettingsProvider.notifier)
@@ -148,10 +181,11 @@ class SettingsScreen extends ConsumerWidget {
                       onTap: () => Navigator.pop(context),
                     ),
                     Divider(
-                        height: 1,
-                        indent: 16,
-                        endIndent: 16,
-                        color: cs.outlineVariant),
+                      height: 1,
+                      indent: 16,
+                      endIndent: 16,
+                      color: cs.outlineVariant,
+                    ),
                     ListTile(
                       leading: Icon(Icons.delete_outlined, color: cs.error),
                       title: const Text('Clear all history'),
@@ -164,13 +198,12 @@ class SettingsScreen extends ConsumerWidget {
                             content: const Text('This cannot be undone.'),
                             actions: [
                               TextButton(
-                                  onPressed: () => Navigator.pop(ctx),
-                                  child: const Text('Cancel')),
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('Cancel'),
+                              ),
                               FilledButton(
                                 onPressed: () {
-                                  ref
-                                      .read(historyProvider.notifier)
-                                      .clearAll();
+                                  ref.read(historyProvider.notifier).clearAll();
                                   Navigator.pop(ctx);
                                 },
                                 child: const Text('Clear'),
@@ -192,16 +225,26 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(AppStrings.appName,
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        AppStrings.appName,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 4),
-                      Text(AppStrings.appTagline,
-                          style: TextStyle(
-                              color: cs.onSurfaceVariant, fontSize: 13)),
+                      Text(
+                        AppStrings.appTagline,
+                        style: TextStyle(
+                          color: cs.onSurfaceVariant,
+                          fontSize: 13,
+                        ),
+                      ),
                       const SizedBox(height: 8),
-                      Text('v1.0.0',
-                          style: TextStyle(
-                              color: cs.onSurfaceVariant, fontSize: 12)),
+                      Text(
+                        'v1.0.0',
+                        style: TextStyle(
+                          color: cs.onSurfaceVariant,
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -215,10 +258,7 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 class _ThemeSelector extends StatelessWidget {
-  const _ThemeSelector({
-    required this.current,
-    required this.onChanged,
-  });
+  const _ThemeSelector({required this.current, required this.onChanged});
   final ThemePreset current;
   final ValueChanged<ThemePreset> onChanged;
 

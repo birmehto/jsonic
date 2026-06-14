@@ -162,7 +162,9 @@ class AppTheme {
       // Snackbar
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isDark ? const Color(0xFF2A2A3A) : const Color(0xFF2A2A2A),
+        backgroundColor: isDark
+            ? const Color(0xFF2A2A3A)
+            : const Color(0xFF2A2A2A),
         contentTextStyle: const TextStyle(
           fontSize: 14,
           color: Color(0xFFFFFFFF),

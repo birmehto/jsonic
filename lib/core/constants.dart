@@ -73,5 +73,4 @@ class AppStrings {
   static const tree = 'Tree';
   static const edit = 'Edit';
   static const delete = 'Delete';
-  
 }

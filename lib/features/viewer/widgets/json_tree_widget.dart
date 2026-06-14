@@ -68,6 +68,7 @@ class JsonTreeWidget extends StatelessWidget {
         }
       }
     }
+
     walk(nodes);
     return result;
   }

@@ -43,9 +43,7 @@ class UtilityPanel extends StatelessWidget {
                 ActionChip(
                   label: const Text('Copy Minified'),
                   onPressed: () {
-                    Clipboard.setData(
-                      ClipboardData(text: _minifiedJson),
-                    );
+                    Clipboard.setData(ClipboardData(text: _minifiedJson));
                     _showSnack(context, 'Minified JSON copied');
                   },
                 ),
@@ -53,7 +51,9 @@ class UtilityPanel extends StatelessWidget {
                   label: const Text('Copy CSV'),
                   onPressed: () {
                     Clipboard.setData(
-                      ClipboardData(text: JsonExport.toCsv(jsonDecode(rawJson))),
+                      ClipboardData(
+                        text: JsonExport.toCsv(jsonDecode(rawJson)),
+                      ),
                     );
                     _showSnack(context, 'CSV copied');
                   },
@@ -72,8 +72,10 @@ class UtilityPanel extends StatelessWidget {
                 SizedBox(
                   width: 60,
                   child: Center(
-                    child: Text('${fontSize.toInt()}',
-                        style: const TextStyle(fontWeight: FontWeight.w500)),
+                    child: Text(
+                      '${fontSize.toInt()}',
+                      style: const TextStyle(fontWeight: FontWeight.w500),
+                    ),
                   ),
                 ),
                 IconButton(
@@ -162,7 +164,10 @@ class UtilityPanel extends StatelessWidget {
             width: 100,
             child: Text(label, style: const TextStyle(fontSize: 12)),
           ),
-          Text(value, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+          Text(
+            value,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );

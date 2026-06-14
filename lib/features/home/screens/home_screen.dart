@@ -25,9 +25,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (next != null) showErrorSnackbar(context, next);
     });
 
-    final isLoading = ref.watch(
-      jsonViewProvider.select((s) => s.isLoading),
-    );
+    final isLoading = ref.watch(jsonViewProvider.select((s) => s.isLoading));
     final cs = Theme.of(context).colorScheme;
     final isWide = MediaQuery.of(context).size.width >= 600;
 
@@ -49,9 +47,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onPressed: () {
               final current = ref.read(themeModeProvider);
               ref.read(themeModeProvider.notifier).state =
-                  current == ThemeMode.dark
-                      ? ThemeMode.light
-                      : ThemeMode.dark;
+                  current == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
             },
           ),
           IconButton(
@@ -70,9 +66,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           if (isLoading)
             Container(
               color: cs.surface.withValues(alpha: 0.7),
-              child: const Center(
-                child: CircularProgressIndicator(),
-              ),
+              child: const Center(child: CircularProgressIndicator()),
             ),
         ],
       ),
@@ -210,9 +204,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               .read(jsonViewProvider.notifier)
               .loadFromUrl(url, method: method, headers: headers, body: body)
               .then((_) {
-            if (!mounted) return;
-            _navigateToViewer(ref);
-          });
+                if (!mounted) return;
+                _navigateToViewer(ref);
+              });
         },
       ),
     );
@@ -322,10 +316,7 @@ class _ActionCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   description,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: cs.onSurfaceVariant,
-                  ),
+                  style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
                 ),
               ],
             ),

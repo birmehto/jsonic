@@ -67,5 +67,5 @@ class HistoryNotifier extends StateNotifier<List<HistoryEntry>> {
 
 final historyProvider =
     StateNotifierProvider<HistoryNotifier, List<HistoryEntry>>((ref) {
-  return HistoryNotifier();
-});
+      return HistoryNotifier();
+    });
