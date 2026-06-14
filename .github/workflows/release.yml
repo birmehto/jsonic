@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: apk
+            artifact: app-release.apk
+            path: build/app/outputs/flutter-apk/app-release.apk
+          - os: ubuntu-latest
+            target: appbundle
+            artifact: app-release.aab
+            path: build/app/outputs/bundle/release/app-release.aab
+          - os: ubuntu-latest
+            target: linux
+            artifact: jsonic-linux.tar.xz
+            path: build/linux/x64/release/bundle
+          - os: windows-latest
+            target: windows
+            artifact: jsonic-windows.zip
+            path: build/windows/x64/runner/Release
+          - os: macos-latest
+            target: macos
+            artifact: jsonic-macos.tar.xz
+            path: build/macos/Build/Products/Release
+          - os: ubuntu-latest
+            target: web
+            artifact: jsonic-web.zip
+            path: build/web
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install Linux deps
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config libgtk-3-dev liblzma-dev
+
+      - run: flutter pub get
+
+      - run: flutter build ${{ matrix.target }} --release
+
+      - name: Package Linux
+        if: matrix.target == 'linux'
+        run: tar -cJf ${{ matrix.artifact }} -C ${{ matrix.path }} .
+
+      - name: Package Windows
+        if: matrix.target == 'windows'
+        run: Compress-Archive -Path ${{ matrix.path }}/* -DestinationPath ${{ matrix.artifact }}
+        shell: pwsh
+
+      - name: Package Web
+        if: matrix.target == 'web'
+        run: zip -r ${{ matrix.artifact }} ${{ matrix.path }}
+
+      - name: Package macOS
+        if: matrix.target == 'macos'
+        run: tar -cJf ${{ matrix.artifact }} -C ${{ matrix.path }} .
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ matrix.artifact }}
+          generate_release_notes: true

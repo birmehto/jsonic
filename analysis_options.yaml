@@ -1,0 +1,106 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - lib/generated/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gr.dart"
+    - "**/*.config.dart"
+    - "**/generated_plugin_registrant.dart"
+
+  errors:
+    # Safety
+    missing_required_param: error
+    missing_return: error
+    invalid_assignment: error
+    argument_type_not_assignable: error
+
+    # Code Quality
+    dead_code: error
+    unused_import: error
+    unused_local_variable: error
+    unused_element: warning
+
+    # Deprecated APIs
+    deprecated_member_use: error
+    avoid_dynamic_calls: ignore
+
+linter:
+  rules:
+
+    # Immutability
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_const_declarations: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+
+    # Flutter
+    use_key_in_widget_constructors: true
+    use_super_parameters: true
+    use_build_context_synchronously: true
+    sized_box_for_whitespace: true
+    avoid_unnecessary_containers: true
+
+    # Return Types
+    always_declare_return_types: true
+
+    # Code Quality
+    avoid_empty_else: true
+    avoid_redundant_argument_values: true
+    avoid_function_literals_in_foreach_calls: true
+    avoid_init_to_null: true
+    avoid_returning_null_for_void: true
+    avoid_setters_without_getters: true
+    no_duplicate_case_values: true
+    noop_primitive_operations: true
+
+    # Async & Resources
+    cancel_subscriptions: true
+    close_sinks: true
+
+    # Collections
+    prefer_collection_literals: true
+    prefer_spread_collections: true
+    prefer_if_elements_to_conditional_expressions: true
+    prefer_contains: true
+    prefer_is_empty: true
+    prefer_is_not_empty: true
+
+    # Error Handling
+    use_rethrow_when_possible: true
+
+    # Constructors & Classes
+    sort_constructors_first: true
+    sort_unnamed_constructors_first: true
+    prefer_asserts_in_initializer_lists: true
+
+    # Imports
+    directives_ordering: true
+    depend_on_referenced_packages: true
+
+    # Formatting
+    require_trailing_commas: true
+    sort_child_properties_last: true
+
+    # Strings
+    prefer_single_quotes: true
+    prefer_interpolation_to_compose_strings: true
+    unnecessary_string_interpolations: true
+
+    # Style
+    unnecessary_this: true
+    unnecessary_overrides: true
+    unnecessary_late: true
+    curly_braces_in_flow_control_structures: true
+
+    # API Design
+    avoid_positional_boolean_parameters: true
+
+    # Type Safety
+    avoid_dynamic_calls: true
+
+    # Equality
+    hash_and_equals: true
